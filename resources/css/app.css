@@ -47,6 +47,15 @@ a {
     letter-spacing: -.035em;
 }
 
+.brand-logo {
+    display: block;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: .65rem;
+    background: #fff;
+    object-fit: contain;
+}
+
 .brand-mark {
     display: inline-grid;
     width: 2.45rem;

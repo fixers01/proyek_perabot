@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Admin Sarris Perabot')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 <nav class="admin-topbar navbar">
     <div class="container-fluid px-3 px-lg-4">
-        <a class="navbar-brand" href="{{ route('admin.dashboard') }}"><span class="brand-mark">SP</span><span>Panel Admin<small class="d-block text-secondary fw-normal" style="font-size:.68rem">Sarris Perabot</small></span></a>
+        <a class="navbar-brand" href="{{ route('admin.dashboard') }}"><img class="brand-logo" src="{{ asset('images/favicon.jpeg') }}" alt=""><span>Panel Admin<small class="d-block text-secondary fw-normal" style="font-size:.68rem">Sarris Perabot</small></span></a>
         <div class="d-flex align-items-center gap-3">
             <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavigation" aria-expanded="false" aria-controls="adminNavigation">Menu</button>
             <span class="d-none d-sm-inline text-secondary small">Halo, {{ session('admin_name', 'Administrator') }}</span>

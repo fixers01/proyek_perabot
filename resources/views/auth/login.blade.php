@@ -9,7 +9,7 @@
                     <div class="col-md-5">
                         <aside class="login-aside d-flex flex-column justify-content-between">
                             <div>
-                                <span class="brand-mark bg-white text-success mb-4">SP</span>
+                                <img class="brand-logo login-brand-logo mb-4" src="{{ asset('images/favicon.jpeg') }}" alt="Logo Sarris Perabot">
                                 <span class="eyebrow d-block">Ruang admin</span>
                                 <h1 class="h2 fw-bold mb-3">Kelola toko dengan lebih mudah.</h1>
                                 <p>Masuk untuk mengatur katalog perabot, artikel, galeri, dan profil perusahaan.</p>

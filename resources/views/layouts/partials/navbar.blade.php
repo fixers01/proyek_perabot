@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg public-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}"><span class="brand-mark">SP</span><span>Sarris Perabot<small class="d-block text-secondary fw-normal" style="font-size:.68rem;letter-spacing:.02em">FURNITURE & HOME</small></span></a>
+        <a class="navbar-brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('images/favicon.jpeg') }}" alt=""><span>Sarris Perabot<small class="d-block text-secondary fw-normal" style="font-size:.68rem;letter-spacing:.02em">FURNITURE & HOME</small></span></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <div class="navbar-nav ms-auto">
