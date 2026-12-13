@@ -9,7 +9,7 @@
     <h1>{{ $gallery->judul }}</h1>
     <p>{{ $gallery->keterangan }}</p>
 </header>
-<img src="{{ str_ends_with($gallery->gambar, '.svg') ? asset('images/'.$gallery->gambar) : asset('storage/'.$gallery->gambar) }}" class="room-inspiration-image mb-5" alt="{{ $gallery->judul }}">
+<img src="{{ str_starts_with($gallery->gambar, 'images/') ? asset($gallery->gambar) : asset('storage/'.$gallery->gambar) }}" class="room-inspiration-image mb-5" alt="{{ $gallery->judul }}">
 
 <section aria-labelledby="room-products-heading">
     <header class="mb-4">
@@ -21,7 +21,7 @@
         @forelse($gallery->perabot as $item)
             <div class="col-sm-6 col-lg-4">
                 <article class="product-card h-100">
-                    <img src="{{ str_starts_with($item->gambar, 'perabot-placeholder') ? asset('images/'.$item->gambar) : asset('storage/'.$item->gambar) }}" class="product-image" alt="{{ $item->nama_perabot }}">
+                    <img src="{{ str_starts_with($item->gambar, 'images/') ? asset($item->gambar) : asset('storage/'.$item->gambar) }}" class="product-image" alt="{{ $item->nama_perabot }}">
                     <div class="card-body">
                         <div class="product-meta mb-2">ID Perabot #{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</div>
                         <h3>{{ $item->nama_perabot }}</h3>

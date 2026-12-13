@@ -22,7 +22,7 @@
         <div class="col-sm-6 col-lg-4">
             <a href="{{ route('public.perabot.show', $item) }}" class="product-card-link">
                 <article class="product-card h-100">
-                    <img src="{{ str_starts_with($item->gambar, 'perabot-placeholder') ? asset('images/'.$item->gambar) : asset('storage/'.$item->gambar) }}" class="product-image" alt="{{ $item->nama_perabot }}">
+                    <img src="{{ str_starts_with($item->gambar, 'images/') ? asset($item->gambar) : asset('storage/'.$item->gambar) }}" class="product-image" alt="{{ $item->nama_perabot }}">
                     <div class="card-body">
                         <div class="product-meta mb-2">{{ $item->bahan }} <span class="mx-1">·</span> {{ $item->ukuran }}</div>
                         <h3>{{ $item->nama_perabot }}</h3>

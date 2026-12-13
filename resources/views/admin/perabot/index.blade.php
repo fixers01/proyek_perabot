@@ -22,7 +22,7 @@
                 @forelse($perabot as $item)
                     <tr>
                         <td class="text-secondary">#{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</td>
-                        <td><img src="{{ str_starts_with($item->gambar, 'perabot-placeholder') ? asset('images/'.$item->gambar) : asset('storage/'.$item->gambar) }}" width="58" height="58" class="admin-thumb" alt="{{ $item->nama_perabot }}"></td>
+                        <td><img src="{{ str_starts_with($item->gambar, 'images/') ? asset($item->gambar) : asset('storage/'.$item->gambar) }}" width="58" height="58" class="admin-thumb" alt="{{ $item->nama_perabot }}"></td>
                         <td class="fw-semibold">{{ $item->nama_perabot }}</td>
                         <td>{{ $item->bahan }}</td>
                         <td>{{ $item->ukuran }}</td>

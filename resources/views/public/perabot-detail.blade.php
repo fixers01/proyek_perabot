@@ -11,7 +11,7 @@
 <div class="row g-4 align-items-stretch">
     <div class="col-lg-7">
         <img
-            src="{{ str_starts_with($perabot->gambar, 'perabot-placeholder') ? asset('images/'.$perabot->gambar) : asset('storage/'.$perabot->gambar) }}"
+            src="{{ str_starts_with($perabot->gambar, 'images/') ? asset($perabot->gambar) : asset('storage/'.$perabot->gambar) }}"
             class="product-detail-image"
             alt="{{ $perabot->nama_perabot }}"
         >

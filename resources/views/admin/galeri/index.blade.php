@@ -11,7 +11,7 @@
         <tbody>
             @forelse($galeri as $item)
                 <tr>
-                    <td><img src="{{ str_ends_with($item->gambar, '.svg') ? asset('images/'.$item->gambar) : asset('storage/'.$item->gambar) }}" class="admin-thumb" alt="{{ $item->judul }}"></td>
+                    <td><img src="{{ str_starts_with($item->gambar, 'images/') ? asset($item->gambar) : asset('storage/'.$item->gambar) }}" class="admin-thumb" alt="{{ $item->judul }}"></td>
                     <td class="fw-semibold">{{ $item->judul }}</td>
                     <td class="text-secondary">{{ $item->keterangan ?: '—' }}</td>
                     <td>{{ $item->perabot_count }} produk</td>

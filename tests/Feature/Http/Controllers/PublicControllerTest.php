@@ -256,7 +256,7 @@ class PublicControllerTest extends TestCase
     {
         $gallery = Gallery::create([
             'judul' => 'Inspirasi Ruang Keluarga',
-            'gambar' => 'inspirasi-ruang-keluarga.svg',
+            'gambar' => 'images/ruang tamu.jpeg',
             'keterangan' => 'Ruang keluarga yang hangat dan nyaman.',
         ]);
 
@@ -264,14 +264,15 @@ class PublicControllerTest extends TestCase
 
         $response->assertOk()
             ->assertSee(route('public.galeri.show', $gallery), false)
-            ->assertSee('Inspirasi Ruang Keluarga');
+            ->assertSee('Inspirasi Ruang Keluarga')
+            ->assertSee(asset('images/ruang tamu.jpeg'), false);
     }
 
     public function test_room_detail_displays_only_associated_furniture(): void
     {
         $gallery = Gallery::create([
             'judul' => 'Inspirasi Ruang Keluarga',
-            'gambar' => 'inspirasi-ruang-keluarga.svg',
+            'gambar' => 'images/ruang tamu.jpeg',
             'keterangan' => 'Ruang keluarga yang hangat dan nyaman.',
         ]);
         $sofa = Perabot::create([
@@ -279,14 +280,14 @@ class PublicControllerTest extends TestCase
             'bahan' => 'Kayu solid dan kain',
             'ukuran' => '200 x 85 x 80 cm',
             'harga' => 7800000,
-            'gambar' => 'perabot-placeholder-living.svg',
+            'gambar' => 'images/Sofa Ruang Tamu 3 Dudukan.jpeg',
         ]);
         Perabot::create([
             'nama_perabot' => 'Lemari Pakaian',
             'bahan' => 'Kayu olahan',
             'ukuran' => '120 x 55 x 200 cm',
             'harga' => 4500000,
-            'gambar' => 'perabot-placeholder-bedroom.svg',
+            'gambar' => 'images/Tempat Tidur Minimalis Queen.jpeg',
         ]);
         $gallery->perabot()->attach($sofa);
 
@@ -295,6 +296,7 @@ class PublicControllerTest extends TestCase
         $response->assertOk()
             ->assertSee('Inspirasi Ruang Keluarga')
             ->assertSee('Sofa Keluarga')
+            ->assertSee(asset('images/Sofa Ruang Tamu 3 Dudukan.jpeg'), false)
             ->assertDontSee('Lemari Pakaian');
     }
 }
