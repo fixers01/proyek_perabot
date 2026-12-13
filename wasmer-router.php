@@ -1,8 +1,8 @@
-
 <?php
 
 $publicDirectory = realpath(__DIR__.'/public');
-$storageDirectory = realpath(__DIR__.'/storage/app/public');
+$storageRoot = getenv('PUBLIC_FILESYSTEM_ROOT') ?: __DIR__.'/storage/app/public';
+$storageDirectory = realpath($storageRoot);
 
 $requestPath = rawurldecode(
     parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/'
@@ -11,7 +11,9 @@ $requestPath = rawurldecode(
 if (str_starts_with($requestPath, '/storage/')) {
     $relativePath = substr($requestPath, strlen('/storage/'));
 
-    $staticFile = realpath($storageDirectory.'/'.$relativePath);
+    $staticFile = $storageDirectory === false
+        ? false
+        : realpath($storageDirectory.'/'.$relativePath);
 
     if (
         $staticFile !== false
