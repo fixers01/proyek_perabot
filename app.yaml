@@ -1,7 +1,7 @@
 kind: wasmer.io/App.v0
 # Replace this with your Wasmer account or organization before deploying.
-owner: your-wasmer-username
-name: sarris-perabot-251011701162
+owner: fixers01
+name: sarris-perabot
 package: .
 
 # Set APP_KEY through Wasmer's secret manager before serving production traffic.
@@ -9,7 +9,7 @@ env:
   APP_NAME: "Sarris Perabot"
   APP_ENV: "production"
   APP_DEBUG: "false"
-  APP_URL: "https://sarris-perabot-251011701162.wasmer.app"
+  APP_URL: "https://sarris-perabot.wasmer.app"
   DB_CONNECTION: "mysql"
   SESSION_DRIVER: "database"
   CACHE_STORE: "database"
