@@ -2,3 +2,12 @@
 !private/
 !public/
 !.gitignore
+!galeri/
+!artikel/
+!perabot/
+!profil/
+
+!galeri/**
+!artikel/**
+!perabot/**
+!profil/**
