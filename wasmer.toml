@@ -2,10 +2,7 @@
 "php/php" = "=8.3.4"
 
 [fs]
-"/app/storage/app/public/galeri" = "storage/app/public/galeri"
-"/app/storage/app/public/artikel" = "storage/app/public/artikel"
-"/app/storage/app/public/perabot" = "storage/app/public/perabot"
-"/app/storage/app/public/profil" = "storage/app/public/profil"
+"/app/public/storage" = "storage/app/public"
 "/app/app" = "app"
 "/app/artisan" = "artisan"
 "/app/bootstrap/app.php" = "bootstrap/app.php"
