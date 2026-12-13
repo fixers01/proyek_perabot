@@ -1,12 +1,9 @@
 kind: wasmer.io/App.v0
-# Replace this with your Wasmer account or organization before deploying.
 owner: fixers01
 name: sarris-perabot
 package: .
 
-# Set APP_KEY through Wasmer's secret manager before serving production traffic.
 env:
-  APP_NAME: "Sarris Perabot"
   APP_ENV: "production"
   APP_DEBUG: "false"
   APP_URL: "https://sarris-perabot.wasmer.app"
@@ -16,7 +13,6 @@ env:
   QUEUE_CONNECTION: "database"
   LOG_CHANNEL: "stderr"
   FILESYSTEM_DISK: "public"
-  PUBLIC_FILESYSTEM_ROOT: "/data"
 
 capabilities:
   database:
@@ -26,11 +22,6 @@ locality:
   regions:
     - fr-roub1
 
-scaling:
-  mode: single_concurrency
-
 volumes:
-  - name: public-uploads
-    mount: /data
-  - name: public-uploads
-    mount: /app/public/storage
+  - name: uploads
+    mount: /app/storage/app/public
