@@ -13,7 +13,7 @@ env:
   QUEUE_CONNECTION: "database"
   LOG_CHANNEL: "stderr"
   FILESYSTEM_DISK: "public"
-  PUBLIC_FILESYSTEM_ROOT: "/app/storage/app/public"
+  PUBLIC_FILESYSTEM_ROOT: "/app/storage/uploads"
 
 capabilities:
   database:
@@ -26,8 +26,5 @@ locality:
 
 volumes:
   - name: uploads
-    mount: /app/storage/app/public
-
-  - name: uploads
-    mount: /app/public/storage
+    mount: /app/storage/uploads
 

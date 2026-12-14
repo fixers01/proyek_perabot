@@ -91,6 +91,66 @@ class WasmerStorageRouterTest extends TestCase
         });
     }
 
+    public function test_packaged_storage_images_are_served_when_volume_has_no_copy(): void
+    {
+        $relativePath = 'perabot/00l3kePeLk3n0OzpaEYOUOCnYVwjynz2ZUbCSqfY.jpg';
+        $imageContents = file_get_contents(
+            base_path('storage/app/public/'.$relativePath)
+        );
+        $this->assertIsString($imageContents);
+
+        $this->withWasmerRouterServer(function (
+            string $storageRoot,
+            string $testDirectory,
+            string $host,
+            int $port
+        ) use ($relativePath, $imageContents): void {
+            $response = $this->sendGetRequest(
+                $host,
+                $port,
+                '/storage/'.$relativePath
+            );
+
+            $this->assertSame(200, $response['status']);
+            $this->assertSame('image/jpeg', $response['headers']['content-type'] ?? null);
+            $this->assertSame($imageContents, $response['body']);
+        });
+    }
+
+    public function test_volume_images_take_precedence_over_packaged_storage_images(): void
+    {
+        $relativePath = 'perabot/00l3kePeLk3n0OzpaEYOUOCnYVwjynz2ZUbCSqfY.jpg';
+        $uploadedImageContents = 'uploaded image in persistent volume';
+
+        $this->withWasmerRouterServer(function (
+            string $storageRoot,
+            string $testDirectory,
+            string $host,
+            int $port
+        ) use ($relativePath, $uploadedImageContents): void {
+            $imagePath = $storageRoot.DIRECTORY_SEPARATOR.str_replace(
+                '/',
+                DIRECTORY_SEPARATOR,
+                $relativePath
+            );
+            $imageDirectory = dirname($imagePath);
+            $this->assertTrue(mkdir($imageDirectory, 0777, true));
+            $this->assertSame(
+                strlen($uploadedImageContents),
+                file_put_contents($imagePath, $uploadedImageContents)
+            );
+
+            $response = $this->sendGetRequest(
+                $host,
+                $port,
+                '/storage/'.$relativePath
+            );
+
+            $this->assertSame(200, $response['status']);
+            $this->assertSame($uploadedImageContents, $response['body']);
+        });
+    }
+
     public function test_missing_and_outside_storage_files_return_404(): void
     {
         $this->withWasmerRouterServer(function (

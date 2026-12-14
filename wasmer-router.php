@@ -2,7 +2,10 @@
 
 $publicDirectory = realpath(__DIR__.'/public');
 $storageRoot = getenv('PUBLIC_FILESYSTEM_ROOT') ?: __DIR__.'/storage/app/public';
-$storageDirectory = realpath($storageRoot);
+$storageDirectories = array_values(array_unique(array_filter([
+    realpath($storageRoot),
+    realpath(__DIR__.'/storage/app/public'),
+], static fn ($directory): bool => $directory !== false)));
 
 $requestPath = rawurldecode(
     parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/'
@@ -10,19 +13,25 @@ $requestPath = rawurldecode(
 
 if (str_starts_with($requestPath, '/storage/')) {
     $relativePath = substr($requestPath, strlen('/storage/'));
+    $staticFile = false;
 
-    $staticFile = $storageDirectory === false
-        ? false
-        : realpath($storageDirectory.'/'.$relativePath);
+    foreach ($storageDirectories as $storageDirectory) {
+        $candidate = realpath($storageDirectory.'/'.$relativePath);
 
-    if (
-        $staticFile !== false
-        && is_file($staticFile)
-        && str_starts_with(
-            $staticFile,
-            $storageDirectory.DIRECTORY_SEPARATOR
-        )
-    ) {
+        if (
+            $candidate !== false
+            && is_file($candidate)
+            && str_starts_with(
+                $candidate,
+                $storageDirectory.DIRECTORY_SEPARATOR
+            )
+        ) {
+            $staticFile = $candidate;
+            break;
+        }
+    }
+
+    if ($staticFile !== false) {
         $mimeType = mime_content_type($staticFile);
 
         header('Content-Type: '.$mimeType);
