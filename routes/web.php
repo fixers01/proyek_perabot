@@ -7,7 +7,36 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PerabotController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+use League\Flysystem\PathTraversalDetected;
+
+Route::get('/storage/{path}', function (Request $request, string $path) {
+    $disk = Storage::disk('public');
+
+    try {
+        $fileExists = $disk->exists($path);
+
+        if ($request->boolean('diagnostic')) {
+            return response()->json([
+                'route' => $request->route()->getName(),
+                'disk' => 'public',
+                'path' => $path,
+                'file_exists' => $fileExists,
+                'content_type' => $fileExists ? $disk->mimeType($path) : null,
+            ])->header('X-Storage-Route', 'storage.public');
+        }
+
+        abort_unless($fileExists, 404);
+
+        return $disk->serve($request, $path, headers: [
+            'X-Storage-Route' => 'storage.public',
+        ]);
+    } catch (PathTraversalDetected) {
+        abort(404);
+    }
+})->where('path', '.*')->name('storage.public');
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/perabot', [PublicController::class, 'perabot'])->name('public.perabot');
