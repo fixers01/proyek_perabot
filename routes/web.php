@@ -16,6 +16,13 @@ Route::get('/artikel', [PublicController::class, 'artikel'])->name('public.artik
 Route::get('/artikel/{article:slug}', [PublicController::class, 'artikelDetail'])->name('public.artikel.show');
 Route::get('/galeri', [PublicController::class, 'galeri'])->name('public.galeri');
 Route::get('/galeri/{gallery}', [PublicController::class, 'galeriDetail'])->name('public.galeri.show');
+Route::get('/storage/{path}', function ($path) {
+    $disk = Storage::disk('public');
+
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');

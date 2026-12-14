@@ -1,2 +1,0 @@
-<?php
-echo 'ROUTER TEST BERHASIL';
