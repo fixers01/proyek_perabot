@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PerabotController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/perabot', [PublicController::class, 'perabot'])->name('public.perabot');
@@ -24,6 +25,16 @@ Route::get('/storage/{path}', function ($path) {
     return $disk->response($path);
 })->where('path', '.*');
 
+Route::get('/storage-check', function () {
+    $file = 'perabot/huECL5eGnyUlaDxSDxvIuFMJW00nVujSVmF2GogP.jpg';
+    $disk = Storage::disk('public');
+
+    return response()->json([
+        'disk_root' => $disk->path(''),
+        'storage_exists' => $disk->exists($file),
+        'file_exists' => file_exists($disk->path($file)),
+    ]);
+});
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
