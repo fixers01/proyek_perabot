@@ -51,12 +51,7 @@ class ArticleController extends Controller
         $data['slug'] = Str::slug($data['judul']);
         $data['aktif'] = $request->boolean('aktif');
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->dd([
-    'uploaded' => $request->hasFile('gambar'),
-    'valid' => $request->file('gambar')?->isValid(),
-    'root' => config('filesystems.disks.public.root'),
-    'writable' => is_writable('/data'),
-]); store('artikel', 'public');
+            $data['gambar'] = $request->file('gambar')->store('artikel', 'public');
         }
         Article::create($data);
 
