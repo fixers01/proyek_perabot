@@ -4,7 +4,7 @@ $publicDirectory = realpath(__DIR__.'/public');
 $storageRoot = getenv('PUBLIC_FILESYSTEM_ROOT') ?: __DIR__.'/storage/app/public';
 $storageDirectories = array_values(array_unique(array_filter([
     realpath($storageRoot),
-    realpath(__DIR__.'/storage/app/public'),
+    realpath(__DIR__.'/public/wasmer-storage'),
 ], static fn ($directory): bool => $directory !== false)));
 
 $requestPath = rawurldecode(

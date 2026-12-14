@@ -95,7 +95,7 @@ class WasmerStorageRouterTest extends TestCase
     {
         $relativePath = 'perabot/00l3kePeLk3n0OzpaEYOUOCnYVwjynz2ZUbCSqfY.jpg';
         $imageContents = file_get_contents(
-            base_path('storage/app/public/'.$relativePath)
+            public_path('wasmer-storage/'.$relativePath)
         );
         $this->assertIsString($imageContents);
 
