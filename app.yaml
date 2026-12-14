@@ -13,6 +13,7 @@ env:
   QUEUE_CONNECTION: "database"
   LOG_CHANNEL: "stderr"
   FILESYSTEM_DISK: "public"
+  PUBLIC_FILESYSTEM_ROOT: "/app/storage/app/public"
 
 capabilities:
   database:
