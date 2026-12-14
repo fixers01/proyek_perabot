@@ -1,5 +1,8 @@
 <?php
-
+if (str_starts_with($_SERVER['REQUEST_URI'], '/storage/')) {
+    header('Content-Type: text/plain');
+    exit('WASMER ROUTER ACTIVE');
+}
 $publicDirectory = realpath(__DIR__.'/public');
 $storageRoot = getenv('PUBLIC_FILESYSTEM_ROOT') ?: __DIR__.'/storage/app/public';
 $storageDirectory = realpath($storageRoot);
