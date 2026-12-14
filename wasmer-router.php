@@ -32,8 +32,23 @@ if (str_starts_with($requestPath, '/storage/')) {
         exit;
     }
 
-    http_response_code(404);
-    exit('File not found');
+
+http_response_code(404);
+header('Content-Type: text/plain');
+
+var_dump([
+    'env_root' => getenv('PUBLIC_FILESYSTEM_ROOT'),
+    'storage_root' => $storageRoot,
+    'storage_directory' => $storageDirectory,
+    'directory_exists' => is_dir($storageRoot),
+    'directory_readable' => is_readable($storageRoot),
+    'requested_file' => $relativePath,
+    'file_exists' => $storageDirectory
+        ? is_file($storageDirectory.'/'.$relativePath)
+        : false,
+]);
+exit;
+
 }
 
 $staticFile = realpath(
