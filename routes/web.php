@@ -20,9 +20,12 @@ Route::get('/galeri/{gallery}', [PublicController::class, 'galeriDetail'])->name
 Route::get('/storage/{path}', function ($path) {
     $disk = Storage::disk('public');
 
-    abort_unless($disk->exists($path), 404);
-
-    return $disk->response($path);
+    return response()->json([
+        'route_hit' => true,
+        'requested_path' => $path,
+        'exists' => $disk->exists($path),
+        'mime' => $disk->mimeType($path),
+    ]);
 })->where('path', '.*');
 
 Route::get('/storage-check', function () {
